@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bp2bnwirk1wyf"]
+
+[ext_resource type="Script" uid="uid://dusvr1ftnm6w3" path="res://Scripts/Car/Car.cs" id="1_go66d"]
+[ext_resource type="Script" uid="uid://d4d82cn600knq" path="res://Scripts/Car/DoorInCar.cs" id="1_wqo35"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s3sto"]
+size = Vector3(2.6307983, 0.81933594, 5.7144165)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_akuvf"]
+size = Vector3(1.0159454, 2.6446457, 1.9069824)
+
+[node name="Car" type="CharacterBody3D" unique_id=587337451 node_paths=PackedStringArray("DriverPlaceNode", "ExitFromCarNode") groups=["CarGroup"]]
+script = ExtResource("1_go66d")
+DriverPlaceNode = NodePath("DriverPlaceNode")
+ExitFromCarNode = NodePath("ExitFromCarNode")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2108586996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04385376, 0.25450814, 0.66342163)
+shape = SubResource("BoxShape3D_s3sto")
+
+[node name="blocks" type="Node3D" parent="." unique_id=425641199]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="blocks" unique_id=1694908983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.036010742, 0.25354898, 0.66186523)
+use_collision = true
+size = Vector3(2.5949707, 0.7789376, 5.6762695)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="blocks" unique_id=2101720402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.321265, 0.15045083, -1.26038)
+size = Vector3(0.50476074, 0.8039856, 0.9113159)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="blocks" unique_id=49776480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.321265, 0.15045083, 2.72727)
+size = Vector3(0.50476074, 0.8039856, 0.9113159)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="blocks" unique_id=1252439727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3963324, 0.15045083, -1.26038)
+size = Vector3(0.50476074, 0.8039856, 0.9113159)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="blocks" unique_id=1938126014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3963324, 0.15045083, 2.72727)
+size = Vector3(0.50476074, 0.8039856, 0.9113159)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="blocks" unique_id=188403697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05078125, 1.5028566, -0.032165527)
+size = Vector3(2.5, 1.7736816, 0.4708252)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="blocks" unique_id=617784682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06463623, 1.0103638, -2.0657165)
+size = Vector3(2.5638428, 1.5869141, 1)
+
+[node name="DoorInCar" type="Area3D" parent="." unique_id=44871679]
+script = ExtResource("1_wqo35")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="DoorInCar" unique_id=1746660512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6691611, 1.1127892, -1.1315343)
+shape = SubResource("BoxShape3D_akuvf")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="DoorInCar" unique_id=828691055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6815174, 1.1127892, -1.1315343)
+shape = SubResource("BoxShape3D_akuvf")
+
+[node name="ExitFromCarNode" type="Node3D" parent="." unique_id=1115058089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6794674, 1.1374428, -1.175005)
+
+[node name="DriverPlaceNode" type="Node3D" parent="." unique_id=684905453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.521563, 1.6799083, -1.2083008)

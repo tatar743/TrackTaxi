@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dkfe36w6aupr5"]
+
+[ext_resource type="Script" uid="uid://djw76gr38ilbi" path="res://Scripts/Weapons/Pistol/Pistol.cs" id="1_vlotw"]
+[ext_resource type="PackedScene" uid="uid://bj4o1bqvjwil5" path="res://Scenes/bullet.tscn" id="2_5215p"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_akuvf"]
+size = Vector3(1, 1.7982178, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s3sto"]
+size = Vector3(2.7236328, 0.8432617, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_akuvf"]
+size = Vector3(0.17123413, 0.23673248, 0.53495216)
+
+[node name="Pistol" type="Node3D" unique_id=2123652755 groups=["WeaponsGroup"]]
+script = ExtResource("1_vlotw")
+bulletScene = ExtResource("2_5215p")
+
+[node name="Blocks" type="Node3D" parent="." unique_id=1286058147]
+transform = Transform3D(1, 0, -1.7484555e-07, 1.7484555e-07, -4.371139e-08, 1, -7.642742e-15, -1, -4.371139e-08, -3.123333e-08, 0.23530057, 0.27747214)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Blocks" unique_id=364458224]
+transform = Transform3D(-0.14500001, 0, -1.2676304e-08, 0, 0.14500001, 0, 1.2676304e-08, 0, -0.14500001, 0.0026303977, 0.208, 0.1466553)
+mesh = SubResource("BoxMesh_akuvf")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Blocks" unique_id=1774716236]
+transform = Transform3D(-6.338152e-09, 0, -0.14500001, 0, 0.14500001, 0, 0.14500001, 0, -6.338152e-09, -0.0010485053, 0.276, -0.07941641)
+mesh = SubResource("BoxMesh_s3sto")
+
+[node name="AreaPistol" type="Area3D" parent="." unique_id=862069711]
+transform = Transform3D(1, 0, -1.7484555e-07, 1.7484555e-07, -4.371139e-08, 1, -7.642742e-15, -1, -4.371139e-08, -2.7371478e-08, 0.1469517, 0.27747214)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaPistol" unique_id=2135150053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00062561035, 0.22576523, 0.05827427)
+shape = SubResource("BoxShape3D_akuvf")
+
+[node name="ShootNode" type="Node3D" parent="." unique_id=503917799]
+transform = Transform3D(1, 0, -1.7484555e-07, 1.7484555e-07, -4.371139e-08, 1, -7.642742e-15, -1, -4.371139e-08, 2.8802486e-08, -0.11546228, 0.010682106)
