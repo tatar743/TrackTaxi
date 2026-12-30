@@ -3,6 +3,8 @@ using System;
 
 public partial class Car : CharacterBody3D{
 	
+	[Export] public BoxItemNode BoxItemNode;
+	[Export] public DoorInItems DoorInItems;
 	[Export] public Node3D DriverPlaceNode;
 	[Export] public Node3D ExitFromCarNode;
 	
@@ -15,6 +17,7 @@ public partial class Car : CharacterBody3D{
 	public const float MaxBackSpeed = 10f;
 	public const float TransionSpeedGo = 0.05f;
 	public const float SpeedAcceleration = 0.08f;
+	public const float SpeedStopAcceleration = 0.2f;
 	public float Speed;
 	
 	
@@ -104,7 +107,6 @@ public partial class Car : CharacterBody3D{
 	
 	public void SmoothnessSpeed(){
 		
-		//GD.Print(InputDirection.Y);
 		if (InputDirection.Y < 0f){
 			Speed = Mathf.MoveToward(Speed, MaxSpeed, StartSpeed * TransionSpeedGo);
 		}
@@ -113,6 +115,9 @@ public partial class Car : CharacterBody3D{
 		}
 		if (InputDirection.Y == 0f){
 			Speed = Mathf.MoveToward(Speed, 0f, SpeedAcceleration);
+		}
+		if (Input.IsActionPressed("BrakeCar")){
+			Speed = Mathf.MoveToward(Speed, 0f, SpeedStopAcceleration);
 		}
 	}
 }

@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Pistol : Node3D{
+public partial class Pistol : RigidBody3D{
 	
 	[Export] public PackedScene bulletScene;
 	

@@ -3,7 +3,7 @@ using System;
 
 public partial class RayItem : RayCast3D{
 	
-	public Node3D ParentObject;
+	public RigidBody3D ParentObject;
 	[Export] public Player player;
 	public Area3D hitObject;
 	public Area3D CurrentArea;
@@ -17,8 +17,8 @@ public partial class RayItem : RayCast3D{
 				
 				hitObject = (Area3D)GetCollider();
 				
-				if (hitObject != null){
-					ParentObject = hitObject.GetParent<Node3D>();
+				if (hitObject.Name != "DoorInItems" && hitObject.Name != "DoorInCar"){
+					ParentObject = hitObject.GetParent<RigidBody3D>();
 				}
 			}
 		}
@@ -30,7 +30,7 @@ public partial class RayItem : RayCast3D{
 		
 		if (!player.TakeItem && hitObject != null && hitObject.Name != "DoorInCar" && Input.IsActionJustPressed("InteractionItem")){
 			
-			if (ParentObject.IsInGroup("WeaponsGroup") && !player.TakeGun){
+			if (ParentObject != null && ParentObject.IsInGroup("WeaponsGroup") && !player.TakeGun){
 				
 				AddException(hitObject);
 				CurrentArea = hitObject;

@@ -4,27 +4,34 @@
 [ext_resource type="PackedScene" uid="uid://dsh8wr4tinqke" path="res://Scenes/Player.tscn" id="1_ycph5"]
 [ext_resource type="PackedScene" uid="uid://bp2bnwirk1wyf" path="res://Scenes/car.tscn" id="2_6idp7"]
 [ext_resource type="PackedScene" uid="uid://dkfe36w6aupr5" path="res://Scripts/Weapons/Pistol/pistol.tscn" id="4_afs4w"]
+[ext_resource type="PackedScene" uid="uid://c5s6vhwqbbct2" path="res://Scenes/StartHome.tscn" id="5_3tvqv"]
 
 [node name="Node3D" type="Node3D" unique_id=1827821890]
 
-[node name="box" parent="." unique_id=1258590636 instance=ExtResource("1_6idp7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4018621, 0, 2.3250294)
+[node name="box" parent="." unique_id=1258590636 groups=["Objects"] instance=ExtResource("1_6idp7")]
+transform = Transform3D(-0.40200245, 0, -0.9156387, 0, 1, 0, 0.9156387, 0, -0.40200245, -7.8067694, 0, 5.977459)
+
+[node name="box3" parent="." unique_id=713303573 groups=["Objects"] instance=ExtResource("1_6idp7")]
+transform = Transform3D(-0.9537638, 0, -0.3005577, 0, 1, 0, 0.3005577, 0, -0.9537638, -6.896384, 0, 6.193325)
 
 [node name="blocks" type="Node3D" parent="." unique_id=285035320]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="blocks" unique_id=439320809]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3260593, -0.41552734, -19.045527)
 use_collision = true
+collision_mask = 0
 size = Vector3(119.920425, 0.16894531, 170.73572)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="blocks" unique_id=1716364213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6429234, 3.4990845, -52.804966)
 use_collision = true
+collision_mask = 0
 size = Vector3(17.23352, 7.998169, 1)
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="blocks" unique_id=1767669718]
 transform = Transform3D(1, 0, 0, 0, 0.3548911, 0.9349076, 0, -0.9349076, 0.3548911, 18.146053, 1.9565446, -56.388916)
 use_collision = true
+collision_mask = 0
 size = Vector3(17.23352, 15.665131, 1)
 
 [node name="Lights" type="Node3D" parent="." unique_id=411767019]
@@ -35,11 +42,25 @@ light_energy = 51.735
 spot_range = 166.37955
 spot_angle = 89.99
 
+[node name="SpotLight3D2" type="SpotLight3D" parent="Lights" unique_id=969921174]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -11.782791, 71.268715, 40.996864)
+light_energy = 51.735
+spot_range = 166.37955
+spot_angle = 89.99
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="Lights" unique_id=923651790]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -11.782791, 71.268715, -101.34548)
+light_energy = 51.735
+spot_range = 166.37955
+spot_angle = 89.99
+
 [node name="Player" parent="." unique_id=2115537607 instance=ExtResource("1_ycph5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54957473, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.280946, 0.54957473, 8.977877)
 
 [node name="Car" parent="." unique_id=587337451 instance=ExtResource("2_6idp7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.433815, 0, 0)
 
 [node name="Pistol" parent="." unique_id=90089920 instance=ExtResource("4_afs4w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.115396, 0, 1.8598676)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9563255, 0, 5.6640434)
+
+[node name="StartScene" parent="." unique_id=147685127 instance=ExtResource("5_3tvqv")]

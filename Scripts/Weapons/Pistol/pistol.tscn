@@ -12,7 +12,10 @@ size = Vector3(2.7236328, 0.8432617, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_akuvf"]
 size = Vector3(0.17123413, 0.23673248, 0.53495216)
 
-[node name="Pistol" type="Node3D" unique_id=2123652755 groups=["WeaponsGroup"]]
+[sub_resource type="BoxShape3D" id="BoxShape3D_5215p"]
+size = Vector3(0.15209961, 0.5300293, 0.26361084)
+
+[node name="Pistol" type="RigidBody3D" unique_id=1887085628 groups=["WeaponsGroup"]]
 script = ExtResource("1_vlotw")
 bulletScene = ExtResource("2_5215p")
 
@@ -20,7 +23,7 @@ bulletScene = ExtResource("2_5215p")
 transform = Transform3D(1, 0, -1.7484555e-07, 1.7484555e-07, -4.371139e-08, 1, -7.642742e-15, -1, -4.371139e-08, -3.123333e-08, 0.23530057, 0.27747214)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Blocks" unique_id=364458224]
-transform = Transform3D(-0.14500001, 0, -1.2676304e-08, 0, 0.14500001, 0, 1.2676304e-08, 0, -0.14500001, 0.0026303977, 0.208, 0.1466553)
+transform = Transform3D(-0.14500001, 0, -2.1894394e-08, 0, 0.14500001, 0, 2.1894394e-08, 0, -0.14500001, 0.0026303977, 0.20799997, 0.1466553)
 mesh = SubResource("BoxMesh_akuvf")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Blocks" unique_id=1774716236]
@@ -28,11 +31,15 @@ transform = Transform3D(-6.338152e-09, 0, -0.14500001, 0, 0.14500001, 0, 0.14500
 mesh = SubResource("BoxMesh_s3sto")
 
 [node name="AreaPistol" type="Area3D" parent="." unique_id=862069711]
-transform = Transform3D(1, 0, -1.7484555e-07, 1.7484555e-07, -4.371139e-08, 1, -7.642742e-15, -1, -4.371139e-08, -2.7371478e-08, 0.1469517, 0.27747214)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2.7371478e-08, 0.1469517, 0.27747214)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaPistol" unique_id=2135150053]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00062561035, 0.22576523, 0.05827427)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0006256104, 0.22576523, 0.05827427)
 shape = SubResource("BoxShape3D_akuvf")
 
 [node name="ShootNode" type="Node3D" parent="." unique_id=503917799]
-transform = Transform3D(1, 0, -1.7484555e-07, 1.7484555e-07, -4.371139e-08, 1, -7.642742e-15, -1, -4.371139e-08, 2.8802486e-08, -0.11546228, 0.010682106)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2.8802486e-08, -0.11546228, 0.010682106)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1796061076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013427734, 0.19445801, 0.05557251)
+shape = SubResource("BoxShape3D_5215p")
